@@ -67,7 +67,7 @@ const EXPERIENCE = [
     role: "AI/SW Team Researcher",
     period: "Feb. 2023 – Aug. 2025",
     details:
-      "Developed and deployed medical imaging products for PET and MRI: a brain PET denoising product for scan-time and dose reduction, and a multimodal prostate cancer diagnosis pipeline (PSMA PET/CT + MRI) that I led. Built DICOM/PACS workflows deployed at two hospitals, and prepared validation and regulatory documentation for K-FDA approval of medical software devices.",
+      "I have developed medical imaging solutions focused on PET and MRI analysis, including dose/time reduction for brain PET and AI-guided prostate lesion detection. I also contributed to automated diagnostic report generation and the regulatory approval of medical software devices (K-FDA).",
   }
 ];
 
