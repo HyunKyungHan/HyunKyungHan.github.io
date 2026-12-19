@@ -654,8 +654,8 @@ export default function AcademicSite() {
                   </a>
                 ))}
               </div>
-              <a href="https://mlsys.yonsei.ac.kr/members/hyunkyung-han/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 mt-3 text-sm text-blue-600 hover:underline">
-                Member profile <ExternalLink className="size-3" />
+              <a href="https://mlsys.yonsei.ac.kr/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 mt-3 text-sm text-blue-600 hover:underline">
+                Website <ExternalLink className="size-3" />
               </a>
             </CardContent>
           </Card>
