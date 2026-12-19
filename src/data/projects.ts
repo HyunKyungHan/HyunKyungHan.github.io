@@ -35,6 +35,8 @@ export type Project = {
   highlights?: Highlight[];
   sections?: Section[];
   links?: { label: string; href: string }[];
+  /** true: detail page is linked only from Selected Papers, not listed in the Projects grid. */
+  publicationOnly?: boolean;
 };
 
 export const PROJECTS: Project[] = [
@@ -192,6 +194,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "m2m-reg",
+    publicationOnly: true,
     category: "Research",
     title: "Mono-Modalizing Extremely Heterogeneous Multi-Modal Medical Image Registration",
     subtitle: "M2M-Reg · MICCAI 2025",
@@ -258,6 +261,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "qwerty",
+    publicationOnly: true,
     category: "Research",
     title: "QWERTY: Training-Free Motion Control via Query-Warped Video Diffusion Transformers",
     subtitle: "ECCV 2026",

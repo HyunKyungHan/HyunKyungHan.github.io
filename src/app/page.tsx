@@ -619,7 +619,7 @@ export default function AcademicSite() {
         </h2>
         <p className="text-sm text-neutral-600 dark:text-neutral-300 mb-4">Click a project for the background, method and results.</p>
         <div className="grid md:grid-cols-2 gap-4">
-          {PROJECTS.map((p) => (
+          {PROJECTS.filter((p) => !p.publicationOnly).map((p) => (
             <ProjectCard key={p.slug} p={p} />
           ))}
         </div>

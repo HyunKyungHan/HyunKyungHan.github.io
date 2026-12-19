@@ -28,25 +28,27 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const p = getProject(slug);
   if (!p || !p.sections) notFound();
 
-  const idx = PROJECTS.filter((x) => x.sections).findIndex((x) => x.slug === p.slug);
-  const detailed = PROJECTS.filter((x) => x.sections);
-  const prev = detailed[idx - 1];
-  const next = detailed[idx + 1];
+  // Prev/next only among pages listed in the Projects grid; publication-only pages link back to Papers.
+  const detailed = PROJECTS.filter((x) => x.sections && !x.publicationOnly);
+  const idx = detailed.findIndex((x) => x.slug === p.slug);
+  const prev = idx >= 0 ? detailed[idx - 1] : undefined;
+  const next = idx >= 0 ? detailed[idx + 1] : undefined;
+  const back = p.publicationOnly ? { href: "/#publications", label: "Back to papers" } : { href: "/#projects", label: "All projects" };
 
   return (
     <div className="min-h-screen bg-white text-neutral-900">
       <header className="sticky top-0 z-50 backdrop-blur bg-white/70 border-b border-neutral-200">
         <div className="mx-auto max-w-5xl px-4 py-3 flex items-center justify-between">
           <Link href="/" className="text-lg md:text-xl font-semibold tracking-tight">Hyunkyung Han</Link>
-          <Link href="/#projects" className="inline-flex items-center gap-1 text-[15px] hover:opacity-70">
-            <ArrowLeft className="size-4" /> All projects
+          <Link href={back.href} className="inline-flex items-center gap-1 text-[15px] hover:opacity-70">
+            <ArrowLeft className="size-4" /> {back.label}
           </Link>
         </div>
       </header>
 
       <main className="mx-auto max-w-3xl px-5 py-10 md:py-14">
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="px-2 py-1 rounded-full bg-neutral-900 text-white">{p.category}</span>
+          {!p.publicationOnly && <span className="px-2 py-1 rounded-full bg-neutral-900 text-white">{p.category}</span>}
           {p.status && <span className="px-2 py-1 rounded-full border border-neutral-300">{p.status}</span>}
         </div>
         <h1 className="mt-3 text-2xl md:text-3xl font-bold tracking-tight leading-tight">{p.title}</h1>
@@ -95,7 +97,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </section>
         ))}
 
-        <nav className="mt-14 pt-6 border-t border-neutral-200 grid grid-cols-2 gap-4 text-sm">
+        {(prev || next) && (<nav className="mt-14 pt-6 border-t border-neutral-200 grid grid-cols-2 gap-4 text-sm">
           <div>
             {prev && (
               <Link href={`/projects/${prev.slug}/`} className="hover:opacity-70">
@@ -112,7 +114,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               </Link>
             )}
           </div>
-        </nav>
+        </nav>)}
       </main>
 
       <footer className="border-t border-neutral-200 py-10">
