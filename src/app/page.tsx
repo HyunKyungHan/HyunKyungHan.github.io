@@ -2,12 +2,13 @@
 import React from "react";
 import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { Github, Linkedin, Mail, FileText, ExternalLink, Calendar, MapPin, Sun, Moon, Link as LinkIcon, Building2, BookOpen, Newspaper, Award, GraduationCap, FileDown } from "lucide-react";
+import { Github, Linkedin, Mail, FileText, ExternalLink, Calendar, MapPin, Sun, Moon, Link as LinkIcon, Building2, BookOpen, Newspaper, Award, GraduationCap, FileDown, Users, Mic, FolderGit2, ArrowRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Link from "next/link";
 import Image from "next/image";
+import { PROJECTS, type Project } from "@/src/data/projects";
 
 /**
  * Academic Personal Website – Single-file React component
@@ -43,15 +44,17 @@ const LINKS = [
   { label: "Email", href: `mailto:${PROFILE.email}`, icon: Mail },
 ];
 
-const EDUCATION = [
+const EDUCATION: { school: string; logo: string; degree: string; period: string; details?: string }[] = [
   {
     school: "Yonsei University",
+    logo: "/logos/yonsei.png",
     degree: "M.S. in Artificial Intelligence",
-    period: "Mar. 2025 – Present",
+    period: "Mar. 2025 – Feb. 2027 (Expected)",
     details: "Medical Imaging & Computer Vision Lab (MICV) | Advisor: Prof. Seong Jae Hwang",
   },
   {
     school: "Ewha Womans University",
+    logo: "/logos/ewha.png",
     degree: "B.S. in Computer Science and Engineering",
     period: "Mar. 2021 – Feb. 2025",
   },
@@ -60,21 +63,39 @@ const EDUCATION = [
 const EXPERIENCE = [
   {
     company: "NewCureM Inc.",
-    role: "Medical AI Researcher",
-    period: "Mar. 2023 – Aug. 2025",
+    logo: "/logos/newcurem_icon.png",
+    role: "AI/SW Team Researcher",
+    period: "Feb. 2023 – Aug. 2025",
     details:
-      "I have developed medical imaging solutions focused on PET and MRI analysis, including dose/time reduction for brain PET and AI-guided prostate lesion detection. I also contributed to automated diagnostic report generation and the regulatory approval of medical software devices (K-FDA).",
+      "Developed and deployed medical imaging products for PET and MRI: a brain PET denoising product for scan-time and dose reduction, and a multimodal prostate cancer diagnosis pipeline (PSMA PET/CT + MRI) that I led. Built DICOM/PACS workflows deployed at two hospitals, and prepared validation and regulatory documentation for K-FDA approval of medical software devices.",
   }
 ];
 
 const bold_GAN = <b>&quot;GAN-based Denoising for Scan Time Reduction and Motion Correction of 18F FP-CIT PET/CT: A Multicenter External Validation Study&quot;</b>
 const bold_M2M = <b>&quot;Mono-Modalizing Extremely Heterogeneous Multi-Modal Medical Image Registration&quot;</b>
-const italic_CNM = <i>Clinical Nuclear Medicine (Impact Factor=10.0)</i>
+const italic_CNM = <i>Clinical Nuclear Medicine (Impact Factor=9.6)</i>
 const italic_MICCAI = <i>MICCAI 2025</i>
 const italic_ADT = <i>Alzheimer&apos;s Research & Therapy</i>
 const italic_AJNR = <i>American Journal of Neuroradiology</i>
 const italic_CImaging = <i>Cancer Imaging</i>
 const italic_ECCV = <i>ECCV 2026</i>
+const MLSYS_TALKS = [
+  {
+    date: "2026.09.30",
+    title: "Hardware-Faithful Token Merging for Diffusion Transformers on Mobile Devices",
+    href: "https://mlsys.yonsei.ac.kr/2026/09/30/Hardware-Faithful-Token-Merging/",
+  },
+  {
+    date: "2026.02.04",
+    title: "Medical Domain Generalization Using Sharpness Aware Minimization",
+    href: "https://mlsys.yonsei.ac.kr/2026/02/04/Medical-Domain-Generalization-Using-Sharpness-Aware-Minimization/",
+  },
+];
+const SERVICE = [
+  { label: "Reviewer", items: ["MICCAI 2026", "MICCAI Workshop MSB Emerge 2025"] },
+  { label: "Teaching Assistant", items: ["Object Oriented Programming, Yonsei University (2026)", "Problem Solving and SW Programming, Ewha Womans University (2023)"] },
+];
+
 const AI_seoultech = <b>AI Seoul Tech Research Program</b>
 const NEWS = [
   { date: "2026.06", text: <>Received Scholarship from the {AI_seoultech}!🎉</> },
@@ -91,7 +112,7 @@ const NEWS = [
   { date: "2025.07", text: <>{bold_GAN} was accepted to {italic_CNM}!🎉</> },
   { date: "2025.06", text: <>{bold_M2M} was accepted to {italic_MICCAI}!🎉</> },
   { date: "2025.03", text: "I joined the MICV lab!" },
-  { date: "2023.03", text: "I joined NewCureM as the AI/SW R&D Team researcher!" },
+  { date: "2023.02", text: "I joined NewCureM as the AI/SW R&D Team researcher!" },
 ];
 
 type BibtexLink = { label: string; kind: "bibtex"; bibtex: string };
@@ -122,6 +143,7 @@ const PUBLICATIONS: Publication[] = [
     tags: ["Video Generation", "Diffusion Transformers", "Motion Control", "Training-Free"],
     links: [
       { label: "Paper", href: "https://arxiv.org/abs/2607.01869" },
+      { label: "Project page", href: "/projects/qwerty/" },
       // { label: "Code", href: "#" },
       // { label: "BibTeX", kind: "bibtex", bibtex: "@article{...}" },
     ],
@@ -167,6 +189,7 @@ const PUBLICATIONS: Publication[] = [
     tags: ["PET", "Denoising", "GAN"],
     links: [
       { label: "Paper", href: "https://journals.lww.com/nuclearmed/abstract/2025/10000/gan_based_denoising_for_scan_time_reduction_and.7.aspx" },
+      { label: "Project page", href: "/projects/brain-pet-denoising/" },
       // { label: "Code", href: "#" },
       // { label: "BibTeX", kind: "bibtex", bibtex: "@article{...}" },
     ],
@@ -183,6 +206,7 @@ const PUBLICATIONS: Publication[] = [
     links: [
       { label: "Paper", href: "https://arxiv.org/abs/2506.15596" },
       { label: "Code", href: "https://github.com/MICV-yonsei/M2M-Reg" },
+      { label: "Project page", href: "/projects/m2m-reg/" },
       // { label: "BibTeX", kind: "bibtex", bibtex: "@article{...}" },
     ],
     // highlight: true,
@@ -282,6 +306,45 @@ function isExternalLink(
   return "href" in x;
 }
 
+function OrgLogo({ src, alt }: { src: string; alt: string }) {
+  return (
+    <div className="shrink-0 size-12 md:size-14 rounded-xl bg-white border border-neutral-200 flex items-center justify-center p-1.5">
+      <img src={src} alt={`${alt} logo`} className="max-h-full max-w-full object-contain" />
+    </div>
+  );
+}
+
+function ProjectCard({ p }: { p: Project }) {
+  const hasPage = !!p.sections?.length;
+  const body = (
+    <div className={`h-full rounded-2xl border border-neutral-200 dark:border-neutral-800 overflow-hidden flex flex-col transition ${hasPage ? "hover:shadow-md hover:-translate-y-0.5" : ""}`}>
+      {p.thumbnail && (
+        <div className="relative aspect-[16/9] bg-white border-b border-neutral-200 overflow-hidden">
+          <img src={p.thumbnail} alt={p.title} loading="lazy" className="absolute inset-0 h-full w-full object-contain p-2" />
+        </div>
+      )}
+      <div className="p-4 flex flex-col flex-1">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-500">
+          <span>{p.period}</span>
+          {p.status && <span className="px-2 py-0.5 rounded-full border border-neutral-300">{p.status}</span>}
+        </div>
+        <h4 className="mt-1 font-semibold leading-snug">{p.title}</h4>
+        <p className="mt-1 text-xs text-neutral-500">{p.role}{p.partner ? ` · ${p.partner}` : ""}</p>
+        <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed flex-1">{p.summary}</p>
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {p.tags.slice(0, 4).map((t) => <Tag key={t}>{t}</Tag>)}
+        </div>
+        {hasPage && (
+          <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-blue-600">
+            Read more <ArrowRight className="size-4" />
+          </span>
+        )}
+      </div>
+    </div>
+  );
+  return hasPage ? <Link href={`/projects/${p.slug}/`} className="block h-full">{body}</Link> : body;
+}
+
 // ---------------------- MAIN PAGE ----------------------
 export default function AcademicSite() {
   const { dark, setDark } = useDarkMode();
@@ -304,20 +367,21 @@ export default function AcademicSite() {
       <header className="sticky top-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:supports-[backdrop-filter]:bg-neutral-950/60 border-b border-neutral-200 dark:border-neutral-800">
         <div className="mx-auto max-w-5xl px-4 py-3 flex items-center justify-between">
           <Link href="#top" className="text-lg md:text-xl font-semibold tracking-tight">{PROFILE.name}</Link>
-          <nav className="hidden md:flex gap-10 text-base md:text-[15px]">
+          <nav className="hidden md:flex gap-8 text-base md:text-[15px]">
             <Link href="#about" className="hover:opacity-70">About Me</Link>
             <Link href="#news" className="hover:opacity-70">News</Link>
             <Link href="#publications" className="hover:opacity-70">Papers</Link>
-            {/* <a href="#projects" className="hover:opacity-70">Projects</Link> */}
+            <Link href="#projects" className="hover:opacity-70">Projects</Link>
+            <Link href="#activities" className="hover:opacity-70">Activities</Link>
             <Link href="#contact" className="hover:opacity-70">Contact</Link>
             <Link href="/misc" className="hover:opacity-70">Misc</Link>
           </nav>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0 whitespace-nowrap">
             {/* <Button variant="ghost" size="icon" aria-label="Toggle dark mode" onClick={() => setDark(!dark)}>
               {dark ? <Sun className="size-5" /> : <Moon className="size-5" />}
             </Button> */}
             <Button size="sm" className="rounded-xl">
-              <Link href="/pubs/CV_HyunKyungHan.pdf" target="_blank" rel="noreferrer">
+              <Link href="/pubs/CV_HyunKyungHan.pdf" target="_blank" rel="noreferrer" className="inline-flex items-center">
                 <FileDown className="size-4 mr-1" /> CV
               </Link>
             </Button>
@@ -364,13 +428,16 @@ export default function AcademicSite() {
         <div className="space-y-4">
           {EDUCATION.map((edu, idx) => (
             <Card key={idx} className="rounded-2xl">
-              <CardContent className="p-4">
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between">
-                  <h3 className="text-lg font-semibold">{edu.school}</h3>
-                  <p className="text-sm text-neutral-500 dark:text-neutral-400">{edu.period}</p>
+              <CardContent className="p-4 flex items-start gap-4">
+                <OrgLogo src={edu.logo} alt={edu.school} />
+                <div className="flex-1 min-w-0">
+                  <div className="flex flex-col md:flex-row md:items-center md:justify-between">
+                    <h3 className="text-lg font-semibold">{edu.school}</h3>
+                    <p className="text-sm text-neutral-500 dark:text-neutral-400">{edu.period}</p>
+                  </div>
+                  <p className="text-sm text-neutral-600 dark:text-neutral-300 mt-1 italic">{edu.degree}</p>
+                  {edu.details && <p className="text-sm text-neutral-600 dark:text-neutral-300 mt-1">{edu.details}</p>}
                 </div>
-                <p className="text-sm text-neutral-600 dark:text-neutral-300 mt-1 italic">{edu.degree}</p>
-                <p className="text-sm text-neutral-600 dark:text-neutral-300 mt-1">{edu.details}</p>
               </CardContent>
             </Card>
           ))}
@@ -384,13 +451,20 @@ export default function AcademicSite() {
         <div className="space-y-4">
           {EXPERIENCE.map((exp, idx) => (
             <Card key={idx} className="rounded-2xl">
-              <CardContent className="p-4">
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between">
-                  <h3 className="text-lg font-semibold">{exp.company}</h3>
-                  <p className="text-sm text-neutral-500 dark:text-neutral-400">{exp.period}</p>
+              <CardContent className="p-4 flex items-start gap-4">
+                <OrgLogo src={exp.logo} alt={exp.company} />
+                <div className="flex-1 min-w-0">
+                  <div className="flex flex-col md:flex-row md:items-center md:justify-between">
+                    <h3 className="text-lg font-semibold">{exp.company}</h3>
+                    <p className="text-sm text-neutral-500 dark:text-neutral-400">{exp.period}</p>
+                  </div>
+                  <p className="text-sm text-neutral-600 dark:text-neutral-300 mt-1 italic">{exp.role}</p>
+                  <p className="text-sm text-neutral-600 dark:text-neutral-300 mt-1">{exp.details}</p>
+                  <div className="flex flex-wrap gap-3 mt-2 text-sm">
+                    <Link href="/projects/brain-pet-denoising/" className="inline-flex items-center gap-1 text-blue-600 hover:underline">Brain PET denoising <ArrowRight className="size-3" /></Link>
+                    <Link href="/projects/prostate-ai/" className="inline-flex items-center gap-1 text-blue-600 hover:underline">Prostate diagnosis AI <ArrowRight className="size-3" /></Link>
+                  </div>
                 </div>
-                <p className="text-sm text-neutral-600 dark:text-neutral-300 mt-1 italic">{exp.role}</p>
-                <p className="text-sm text-neutral-600 dark:text-neutral-300 mt-1">{exp.details}</p>
               </CardContent>
             </Card>
           ))}
@@ -538,36 +612,74 @@ export default function AcademicSite() {
         </div>
       </section>
 
-      {/* Projects
-      <section id="projects" className="mx-auto max-w-5xl px-4 py-8 md:py-12">
-        <h2 className="text-xl md:text-2xl font-semibold tracking-tight mb-4 flex items-center gap-2">
-          <LinkIcon className="size-5" /> Projects
+      {/* Projects */}
+      <section id="projects" className="mx-auto max-w-5xl px-4 py-4 md:py-6 scroll-mt-16">
+        <h2 className="text-xl md:text-2xl font-semibold tracking-tight mb-1 flex items-center gap-2">
+          <FolderGit2 className="size-5" /> Projects
         </h2>
-        <div className="grid md:grid-cols-2 gap-5">
-          {PROJECTS.map((proj, idx) => (
-            <motion.div key={idx} variants={item} initial="hidden" whileInView="show" viewport={{ once: true }}>
-              <Card className="rounded-2xl h-full">
-                <CardContent className="p-5 h-full flex flex-col">
-                  <h3 className="text-base md:text-lg font-semibold">{proj.title}</h3>
-                  <p className="text-sm text-neutral-600 dark:text-neutral-300 mt-2 flex-1 leading-relaxed">{proj.summary}</p>
-                  <div className="flex items-center justify-between mt-4">
-                    <div className="flex gap-2 flex-wrap">
-                      {proj.roles?.map((r) => (
-                        <Tag key={r}>{r}</Tag>
-                      ))}
-                    </div>
-                    <div className="flex gap-3">
-                      {proj.links?.map((l, i) => (
-                        <Anchor key={i} href={l.href}>{l.label}</Anchor>
-                      ))}
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
+        <p className="text-sm text-neutral-600 dark:text-neutral-300 mb-4">Click a project for the background, method and results.</p>
+        {(["Research", "Industry", "Ongoing"] as const).map((cat) => (
+          <div key={cat} className="mb-6">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-neutral-500 mb-3">
+              {cat === "Industry" ? "Industry (NewCureM)" : cat === "Ongoing" ? "Ongoing Collaborations" : "Research"}
+            </h3>
+            <div className="grid md:grid-cols-2 gap-4">
+              {PROJECTS.filter((p) => p.category === cat).map((p) => (
+                <ProjectCard key={p.slug} p={p} />
+              ))}
+            </div>
+          </div>
+        ))}
+      </section>
+
+      {/* Academic Activities */}
+      <section id="activities" className="mx-auto max-w-5xl px-4 py-4 md:py-6 scroll-mt-16">
+        <h2 className="text-xl md:text-2xl font-semibold tracking-tight mb-3 flex items-center gap-2">
+          <Users className="size-5" /> Academic Activities
+        </h2>
+        <div className="space-y-4">
+          <Card className="rounded-2xl">
+            <CardContent className="p-4 md:p-5">
+              <div className="flex flex-col md:flex-row md:items-center md:justify-between">
+                <h3 className="text-lg font-semibold">
+                  <a href="https://mlsys.yonsei.ac.kr/" target="_blank" rel="noreferrer" className="hover:underline">Yonsei MLSys</a>
+                </h3>
+                <p className="text-sm text-neutral-500 dark:text-neutral-400">2025 – Present</p>
+              </div>
+              <p className="text-sm text-neutral-600 dark:text-neutral-300 mt-1 italic">Active member · Seminar speaker</p>
+              <p className="text-sm text-neutral-600 dark:text-neutral-300 mt-1">
+                A Yonsei student group on machine learning and computational systems, sponsored by six labs (MICV, CIP, ASO, CoreLab, AI-ISL, S3 Lab). Members present their research and review recent papers at regular seminars.
+              </p>
+              <div className="mt-3 space-y-2">
+                {MLSYS_TALKS.map((t) => (
+                  <a key={t.href} href={t.href} target="_blank" rel="noreferrer" className="flex items-start gap-2 text-sm group/talk">
+                    <Mic className="size-4 mt-0.5 shrink-0 text-neutral-500" />
+                    <span>
+                      <span className="font-mono text-neutral-500">[{t.date}]</span>{" "}
+                      <span className="group-hover/talk:underline">{t.title}</span>
+                    </span>
+                  </a>
+                ))}
+              </div>
+              <a href="https://mlsys.yonsei.ac.kr/members/hyunkyung-han/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 mt-3 text-sm text-blue-600 hover:underline">
+                Member profile <ExternalLink className="size-3" />
+              </a>
+            </CardContent>
+          </Card>
+          <Card className="rounded-2xl">
+            <CardContent className="p-4 md:p-5 grid sm:grid-cols-2 gap-4">
+              {SERVICE.map((g) => (
+                <div key={g.label}>
+                  <h3 className="font-semibold">{g.label}</h3>
+                  <ul className="mt-1 text-sm text-neutral-600 dark:text-neutral-300 list-disc pl-5 space-y-0.5">
+                    {g.items.map((x) => <li key={x}>{x}</li>)}
+                  </ul>
+                </div>
+              ))}
+            </CardContent>
+          </Card>
         </div>
-      </section> */}
+      </section>
 
       {/* Contact */}
       <section id="contact" className="mx-auto max-w-5xl px-4 py-4 md:py-6">
