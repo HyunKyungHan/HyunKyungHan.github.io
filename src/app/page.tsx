@@ -68,6 +68,7 @@ const EXPERIENCE = [
     period: "Feb. 2023 – Aug. 2025",
     details: [
       "Developed medical imaging solutions for PET and MRI analysis, including dose/time reduction for brain PET and AI-guided prostate lesion detection.",
+      "Built and deployed end-to-end DICOM/PACS workflows (image ingestion, inference, result delivery) at two hospitals, working with physicians and engineers to resolve integration issues.",
       "Contributed to automated diagnostic report generation and the regulatory approval of medical software devices (K-FDA).",
     ],
   }
