@@ -66,8 +66,10 @@ const EXPERIENCE = [
     logo: "/logos/newcurem_icon.png",
     role: "AI/SW Team Researcher",
     period: "Feb. 2023 – Aug. 2025",
-    details:
-      "I have developed medical imaging solutions focused on PET and MRI analysis, including dose/time reduction for brain PET and AI-guided prostate lesion detection. I also contributed to automated diagnostic report generation and the regulatory approval of medical software devices (K-FDA).",
+    details: [
+      "Developed medical imaging solutions for PET and MRI analysis, including dose/time reduction for brain PET and AI-guided prostate lesion detection.",
+      "Contributed to automated diagnostic report generation and the regulatory approval of medical software devices (K-FDA).",
+    ],
   }
 ];
 
@@ -459,7 +461,9 @@ export default function AcademicSite() {
                     <p className="text-sm text-neutral-500 dark:text-neutral-400">{exp.period}</p>
                   </div>
                   <p className="text-sm text-neutral-600 dark:text-neutral-300 mt-1 italic">{exp.role}</p>
-                  <p className="text-sm text-neutral-600 dark:text-neutral-300 mt-1">{exp.details}</p>
+                  <ul className="text-sm text-neutral-600 dark:text-neutral-300 mt-1 list-disc pl-5 space-y-0.5">
+                    {exp.details.map((d) => <li key={d}>{d}</li>)}
+                  </ul>
                   <div className="flex flex-wrap gap-3 mt-2 text-sm">
                     <Link href="/projects/brain-pet-denoising/" className="inline-flex items-center gap-1 text-blue-600 hover:underline">Brain PET denoising <ArrowRight className="size-3" /></Link>
                     <Link href="/projects/prostate-ai/" className="inline-flex items-center gap-1 text-blue-600 hover:underline">Prostate diagnosis AI <ArrowRight className="size-3" /></Link>
