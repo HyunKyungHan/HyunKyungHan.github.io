@@ -618,18 +618,11 @@ export default function AcademicSite() {
           <FolderGit2 className="size-5" /> Projects
         </h2>
         <p className="text-sm text-neutral-600 dark:text-neutral-300 mb-4">Click a project for the background, method and results.</p>
-        {(["Research", "Industry", "Ongoing"] as const).map((cat) => (
-          <div key={cat} className="mb-6">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-neutral-500 mb-3">
-              {cat === "Industry" ? "Industry (NewCureM)" : cat === "Ongoing" ? "Ongoing Collaborations" : "Research"}
-            </h3>
-            <div className="grid md:grid-cols-2 gap-4">
-              {PROJECTS.filter((p) => p.category === cat).map((p) => (
-                <ProjectCard key={p.slug} p={p} />
-              ))}
-            </div>
-          </div>
-        ))}
+        <div className="grid md:grid-cols-2 gap-4">
+          {PROJECTS.map((p) => (
+            <ProjectCard key={p.slug} p={p} />
+          ))}
+        </div>
       </section>
 
       {/* Academic Activities */}

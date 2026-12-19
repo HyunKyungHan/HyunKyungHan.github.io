@@ -458,11 +458,11 @@ export const PROJECTS: Project[] = [
     slug: "bmd-prediction",
     category: "Ongoing",
     title: "Bone Mineral Density (BMD) Prediction",
-    period: "Sep. 2026 – Present",
+    period: "Sep. 2026 – Oct. 2026",
     role: "Researcher",
     partner: "Severance Hospital, Rehabilitation Medicine",
     summary:
-      "Building an OCR pipeline that extracts DXA measurements from scanned reports stored as DICOM images, creating reference labels to validate scoliosis- and hip-based BMD prediction models.",
+      "Built an OCR pipeline that extracts DXA measurements from scanned reports stored as DICOM images, creating reference labels to validate scoliosis- and hip-based BMD prediction models.",
     tags: ["OCR", "DICOM", "DXA"],
   },
 ];
