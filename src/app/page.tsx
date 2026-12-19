@@ -33,7 +33,7 @@ const PROFILE = {
   avatar: "/pubs/profile2.jpg",
   about:
     <>
-      I am currently pursuing my M.S.at the {micv_link} advised by professor {prof_link}. My primary research focuses on addressing fundamental challenges in medical imaging through deep learning, with the goal of improving the efficiency and accuracy of clinical workflows. More recently, I have expanded my interests to efficient AI, particularly hardware-aware model compression and acceleration for deploying deep learning models on mobile devices.
+      I am currently pursuing my M.S. at the {micv_link} advised by prof. {prof_link}. My primary research focuses on addressing fundamental challenges in medical imaging through deep learning, with the goal of improving the efficiency and accuracy of clinical workflows. More recently, I have expanded my interests to efficient AI, particularly hardware-aware model compression and acceleration for deploying deep learning models on mobile devices.
     </>
 };
 
